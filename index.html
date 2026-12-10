@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator | CodeAlpha</title>
+  <script>try{var t=localStorage.getItem('codealpha-calculator-theme'),a=localStorage.getItem('codealpha-calculator-accent');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;if(a)document.documentElement.dataset.accent=a}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#keypad">Skip to keypad</a>
+
+  <!-- Main calculator container -->
+  <main class="calculator">
+    <div class="glare" aria-hidden="true"></div>
+    <h1 class="sr-only">Calculator</h1>
+
+    <!-- Top bar with Theme switcher, 3D toggle, and History drawer toggle -->
+    <div class="calculator-topbar">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Change theme" title="Change theme">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
+        </svg>
+        <span>Theme</span>
+      </button>
+      <button type="button" class="fx-toggle" data-fx-toggle aria-pressed="true" aria-label="Turn off 3D effects" title="3D effects (D)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>3D</span>
+      </button>
+      <button type="button" class="history-toggle" data-history-toggle aria-expanded="false" aria-controls="history-panel" aria-label="Toggle history">History</button>
+    </div>
+
+    <!-- Theme & accent color popover -->
+    <div class="theme-menu" id="theme-menu" data-theme-menu hidden>
+      <div class="theme-options" role="group" aria-label="Theme">
+        <button type="button" class="theme-option" data-theme-option="dark">Dark</button>
+        <button type="button" class="theme-option" data-theme-option="light">Light</button>
+        <button type="button" class="theme-option" data-theme-option="contrast">High Contrast</button>
+        <button type="button" class="theme-option" data-theme-option="tech">Tech</button>
+      </div>
+      <div class="accent-options" role="group" aria-label="Accent color">
+        <button type="button" class="accent-swatch" data-accent-option="orange" aria-label="Orange accent"></button>
+        <button type="button" class="accent-swatch" data-accent-option="blue" aria-label="Blue accent"></button>
+        <button type="button" class="accent-swatch" data-accent-option="green" aria-label="Green accent"></button>
+        <button type="button" class="accent-swatch" data-accent-option="pink" aria-label="Pink accent"></button>
+        <button type="button" class="accent-swatch" data-accent-option="purple" aria-label="Purple accent"></button>
+      </div>
+    </div>
+
+    <!-- Dual-line display -->
+    <div class="output" role="group" aria-label="Calculator display">
+      <button type="button" class="copy-btn" data-copy-btn aria-label="Copy result" title="Copy result">
+        <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </button>
+      <div class="previous-operand" data-previous-operand aria-live="off"></div>
+      <div class="current-operand" data-current-operand aria-live="polite" aria-atomic="true">0</div>
+      <div class="preview-operand" data-preview-operand aria-live="off"></div>
+    </div>
+
+    <!-- Keypad grid (4 columns) -->
+    <div class="buttons-grid" id="keypad" role="group" aria-label="Calculator keypad">
+      <!-- Utility row & Divide operator -->
+      <button type="button" class="btn-utility" data-action="clear" aria-label="All clear">AC</button>
+      <button type="button" class="btn-utility" data-action="delete" aria-label="Delete last digit">DEL</button>
+      <button type="button" class="btn-utility" data-action="percent" aria-label="Percent">%</button>
+      <!-- Operators -->
+      <button type="button" class="btn-operator" data-operator="÷" aria-label="Divide">÷</button>
+
+      <!-- Digits (7-9) & Multiply operator -->
+      <button type="button" class="btn-number" data-number="7">7</button>
+      <button type="button" class="btn-number" data-number="8">8</button>
+      <button type="button" class="btn-number" data-number="9">9</button>
+      <button type="button" class="btn-operator" data-operator="×" aria-label="Multiply">×</button>
+
+      <!-- Digits (4-6) & Subtract operator -->
+      <button type="button" class="btn-number" data-number="4">4</button>
+      <button type="button" class="btn-number" data-number="5">5</button>
+      <button type="button" class="btn-number" data-number="6">6</button>
+      <button type="button" class="btn-operator" data-operator="−" aria-label="Subtract">−</button>
+
+      <!-- Digits (1-3) & Add operator -->
+      <button type="button" class="btn-number" data-number="1">1</button>
+      <button type="button" class="btn-number" data-number="2">2</button>
+      <button type="button" class="btn-number" data-number="3">3</button>
+      <button type="button" class="btn-operator" data-operator="+" aria-label="Add">+</button>
+
+      <!-- Digit 0, decimal point & Equals -->
+      <button type="button" class="btn-number" data-number="0">0</button>
+      <button type="button" class="btn-number" data-number="." aria-label="Decimal point">.</button>
+      <!-- Equals -->
+      <button type="button" class="btn-equals span-two" data-action="equals" aria-label="Equals">=</button>
+    </div>
+
+    <!-- Slide-over calculation history drawer -->
+    <aside class="history-panel" id="history-panel" data-history-panel aria-label="Calculation history" aria-hidden="true" inert>
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" class="history-clear" data-history-clear>Clear History</button>
+        <button type="button" class="history-close" data-history-close aria-label="Close history">✕</button>
+      </div>
+      <ul class="history-list" data-history-list></ul>
+      <p class="history-empty" data-history-empty>No calculations yet</p>
+    </aside>
+
+    <!-- Toast notification -->
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <!-- Screen-reader live announcement region -->
+    <div class="sr-only" data-sr-announcer role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
