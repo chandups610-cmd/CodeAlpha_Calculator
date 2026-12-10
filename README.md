@@ -70,5 +70,5 @@ CodeAlpha_Calculator/
 
 ## Author
 
-- **Name**: Your Name Here
+- **Name**: Chandana P S
 - **Internship**: Built as part of the **CodeAlpha** internship program.
