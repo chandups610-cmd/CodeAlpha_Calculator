@@ -6,7 +6,6 @@ A clean, responsive, and modern web calculator built with **HTML5**, **CSS3**, a
 
 - **Project Demo**: https://codealphacalculator-nine.vercel.app
 - **GitHub URL**: https://github.com/chandups610-cmd/CodeAlpha_Calculator.git
-- **Git Clone URL**: `https://github.com/chandups610-cmd/CodeAlpha_Calculator.git`
 
 ## Features
 
