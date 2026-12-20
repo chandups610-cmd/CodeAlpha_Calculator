@@ -36,6 +36,11 @@ CodeAlpha_Calculator/
 ├── index.html
 ├── style.css
 ├── script.js
+├── screenshots/
+│   ├── main-calculator-interface.png
+│   ├── basic-mathematical-operations.png
+│   ├── advanced-mathematical-operations.png
+│   └── additional-features.png
 └── README.md
 ```
 
@@ -72,9 +77,19 @@ CodeAlpha_Calculator/
 - **Skip Link & Focus Management**: Includes a `"Skip to keypad"` link, logical Tab order, focus movement and `Tab`/`Shift+Tab` trapping inside the open History drawer (`inert` when closed), and focus restoration when closing overlays.
 - **Keyboard & Touch Polish**: Supports `Enter`/`=`, `Backspace`, `Escape`, `H` (History), and `T` (Theme), ignores IME composition and modifier combos, prevents double-triggering on focused buttons, uses `touch-action: manipulation` (pinch zoom preserved), provides `>= 44×44 px` touch targets on coarse pointers, and supports WCAG AA contrast, Windows `forced-colors`, and `prefers-reduced-motion`.
 
-## Screenshot
+## Screenshots
 
-> _Screenshot placeholder — add a screenshot of the calculator UI here (e.g. `![Calculator Screenshot](screenshot.png)`)._
+### Main Calculator Interface
+![Main Calculator Interface](screenshots/main-calculator-interface.png)
+
+### Basic Mathematical Operations
+![Basic Mathematical Operations](screenshots/basic-mathematical-operations.png)
+
+### Advanced Mathematical Operations
+![Advanced Mathematical Operations](screenshots/advanced-mathematical-operations.png)
+
+### Additional Features
+![Additional Features](screenshots/additional-features.png)
 
 ## Author
 
