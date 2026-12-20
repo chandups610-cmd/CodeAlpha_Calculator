@@ -2,6 +2,12 @@
 
 A clean, responsive, and modern web calculator built with **HTML5**, **CSS3**, and **Vanilla JavaScript** as part of the **CodeAlpha Web Development Internship**.
 
+## Project Links
+
+- **Project Demo**: https://chandups610-cmd.github.io/CodeAlpha_Calculator/
+- **GitHub URL**: https://github.com/chandups610-cmd/CodeAlpha_Calculator
+- **Git Clone URL**: `https://github.com/chandups610-cmd/CodeAlpha_Calculator.git`
+
 ## Features
 
 - **Core Arithmetic Operations**: Addition (`+`), subtraction (`−`), multiplication (`×`), and division (`÷`).
@@ -36,7 +42,10 @@ CodeAlpha_Calculator/
 
 ## How to Run
 
-1. Clone or download the `CodeAlpha_Calculator` folder.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/chandups610-cmd/CodeAlpha_Calculator.git
+   ```
 2. Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox, or Safari).
 3. Use either the on-screen buttons or your keyboard to perform calculations.
 
