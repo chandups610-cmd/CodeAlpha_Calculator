@@ -37,10 +37,10 @@ CodeAlpha_Calculator/
 ├── style.css
 ├── script.js
 ├── screenshots/
-│   ├── main-calculator-interface.png
-│   ├── basic-mathematical-operations.png
-│   ├── advanced-mathematical-operations.png
-│   └── additional-features.png
+│   ├── main calculator interface.png
+│   ├── basic mathematical operations.png
+│   ├── advanced mathematical operations.png
+│   └── additional features.png
 └── README.md
 ```
 
@@ -80,16 +80,16 @@ CodeAlpha_Calculator/
 ## Screenshots
 
 ### Main Calculator Interface
-![Main Calculator Interface](screenshots/main-calculator-interface.png)
+![Main Calculator Interface](screenshots/main%20calculator%20interface.png)
 
 ### Basic Mathematical Operations
-![Basic Mathematical Operations](screenshots/basic-mathematical-operations.png)
+![Basic Mathematical Operations](screenshots/basic%20mathematical%20operations.png)
 
 ### Advanced Mathematical Operations
-![Advanced Mathematical Operations](screenshots/advanced-mathematical-operations.png)
+![Advanced Mathematical Operations](screenshots/advanced%20mathematical%20operations.png)
 
 ### Additional Features
-![Additional Features](screenshots/additional-features.png)
+![Additional Features](screenshots/additional%20features.png)
 
 ## Author
 
